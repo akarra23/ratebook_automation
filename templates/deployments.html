@@ -1,0 +1,346 @@
+{% extends "base.html" %}
+
+{% block title %}Deployments - Ratebook Automation{% endblock %}
+
+{% block content %}
+<!-- Deployments Header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2 mb-0">
+        <i class="fas fa-rocket me-2"></i>Ratebook Deployments
+    </h1>
+    <div class="btn-group" role="group">
+        <button type="button" class="btn btn-outline-primary" onclick="refreshDeployments()">
+            <i class="fas fa-sync-alt me-1"></i>Refresh
+        </button>
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#deploymentHistoryModal">
+            <i class="fas fa-history me-1"></i>View History
+        </button>
+    </div>
+</div>
+
+<!-- Deployment Overview -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm text-center">
+            <div class="card-body">
+                <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                <h4 class="text-success">24</h4>
+                <p class="text-muted mb-0">Successful Deployments</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm text-center">
+            <div class="card-body">
+                <i class="fas fa-clock fa-3x text-warning mb-3"></i>
+                <h4 class="text-warning">3</h4>
+                <p class="text-muted mb-0">In Progress</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm text-center">
+            <div class="card-body">
+                <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+                <h4 class="text-danger">1</h4>
+                <p class="text-muted mb-0">Failed Deployments</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm text-center">
+            <div class="card-body">
+                <i class="fas fa-server fa-3x text-info mb-3"></i>
+                <h4 class="text-info">4</h4>
+                <p class="text-muted mb-0">Active Environments</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Deployments -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white">
+        <h5 class="mb-0">Recent Deployments</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Environment</th>
+                        <th>Ratebook File</th>
+                        <th>Deployed By</th>
+                        <th>Status</th>
+                        <th>Deployment Time</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <span class="badge bg-primary">INT</span>
+                        </td>
+                        <td>
+                            <strong>Q4_2024_Rates.xlsx</strong>
+                            <br><small class="text-muted">2.3 MB</small>
+                        </td>
+                        <td>john.doe@company.com</td>
+                        <td><span class="badge bg-success">Success</span></td>
+                        <td>2 hours ago</td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-info" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-outline-warning" title="Rollback">
+                                    <i class="fas fa-undo"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="badge bg-warning">QA</span>
+                        </td>
+                        <td>
+                            <strong>Q4_2024_Rates.xlsx</strong>
+                            <br><small class="text-muted">2.3 MB</small>
+                        </td>
+                        <td>jane.smith@company.com</td>
+                        <td><span class="badge bg-warning">In Progress</span></td>
+                        <td>15 minutes ago</td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-info" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-outline-danger" title="Cancel">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="badge bg-info">INT2</span>
+                        </td>
+                        <td>
+                            <strong>Q3_2024_Rates.xlsx</strong>
+                            <br><small class="text-muted">1.8 MB</small>
+                        </td>
+                        <td>mike.johnson@company.com</td>
+                        <td><span class="badge bg-success">Success</span></td>
+                        <td>1 day ago</td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-info" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-outline-warning" title="Rollback">
+                                    <i class="fas fa-undo"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Environment Status -->
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Environment Status</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>INT Environment</span>
+                        <span class="badge bg-success">Healthy</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-success" style="width: 95%"></div>
+                    </div>
+                    <small class="text-muted">Last deployment: 2 hours ago</small>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>QA Environment</span>
+                        <span class="badge bg-warning">Deploying</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-warning" style="width: 65%"></div>
+                    </div>
+                    <small class="text-muted">Deployment in progress</small>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>INT2 Environment</span>
+                        <span class="badge bg-success">Healthy</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-success" style="width: 88%"></div>
+                    </div>
+                    <small class="text-muted">Last deployment: 1 day ago</small>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>QA2 Environment</span>
+                        <span class="badge bg-secondary">Idle</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-secondary" style="width: 0%"></div>
+                    </div>
+                    <small class="text-muted">No recent deployments</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Deployment Statistics</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="deploymentChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Deployment History Modal -->
+<div class="modal fade" id="deploymentHistoryModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Deployment History</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker bg-success"></div>
+                        <div class="timeline-content">
+                            <h6 class="mb-1">INT Environment - Q4 2024 Rates</h6>
+                            <p class="text-muted mb-1">Successfully deployed by john.doe@company.com</p>
+                            <small class="text-muted">2 hours ago</small>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker bg-warning"></div>
+                        <div class="timeline-content">
+                            <h6 class="mb-1">QA Environment - Q4 2024 Rates</h6>
+                            <p class="text-muted mb-1">Deployment started by jane.smith@company.com</p>
+                            <small class="text-muted">15 minutes ago</small>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker bg-success"></div>
+                        <div class="timeline-content">
+                            <h6 class="mb-1">INT2 Environment - Q3 2024 Rates</h6>
+                            <p class="text-muted mb-1">Successfully deployed by mike.johnson@company.com</p>
+                            <small class="text-muted">1 day ago</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Deployment Chart
+const deploymentCtx = document.getElementById('deploymentChart').getContext('2d');
+const deploymentChart = new Chart(deploymentCtx, {
+    type: 'bar',
+    data: {
+        labels: ['INT', 'QA', 'INT2', 'QA2'],
+        datasets: [{
+            label: 'Successful Deployments',
+            data: [8, 6, 5, 3],
+            backgroundColor: 'rgba(25, 135, 84, 0.8)',
+            borderColor: 'rgb(25, 135, 84)',
+            borderWidth: 1
+        }, {
+            label: 'Failed Deployments',
+            data: [1, 2, 0, 1],
+            backgroundColor: 'rgba(220, 53, 69, 0.8)',
+            borderColor: 'rgb(220, 53, 69)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 1
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+function refreshDeployments() {
+    // Simulate refresh
+    location.reload();
+}
+
+// Add click handlers for deployment actions
+document.addEventListener('DOMContentLoaded', function() {
+    // View details buttons
+    document.querySelectorAll('.btn-outline-info').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const row = this.closest('tr');
+            const environment = row.querySelector('td:first-child .badge').textContent;
+            const filename = row.querySelector('td:nth-child(2) strong').textContent;
+            alert(`Viewing details for ${filename} in ${environment} environment`);
+        });
+    });
+
+    // Rollback buttons
+    document.querySelectorAll('.btn-outline-warning').forEach(btn => {
+        if (btn.title === 'Rollback') {
+            btn.addEventListener('click', function() {
+                const row = this.closest('tr');
+                const environment = row.querySelector('td:first-child .badge').textContent;
+                const filename = row.querySelector('td:nth-child(2) strong').textContent;
+                if (confirm(`Are you sure you want to rollback ${filename} in ${environment} environment?`)) {
+                    alert(`Rollback initiated for ${filename} in ${environment}`);
+                }
+            });
+        }
+    });
+
+    // Cancel buttons
+    document.querySelectorAll('.btn-outline-danger').forEach(btn => {
+        if (btn.title === 'Cancel') {
+            btn.addEventListener('click', function() {
+                const row = this.closest('tr');
+                const environment = row.querySelector('td:first-child .badge').textContent;
+                const filename = row.querySelector('td:nth-child(2) strong').textContent;
+                if (confirm(`Are you sure you want to cancel the deployment of ${filename} in ${environment} environment?`)) {
+                    alert(`Deployment cancelled for ${filename} in ${environment}`);
+                }
+            });
+        }
+    });
+});
+</script>
+{% endblock %}

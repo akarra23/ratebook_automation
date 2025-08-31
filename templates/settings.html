@@ -1,0 +1,378 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - Ratebook Automation{% endblock %}
+
+{% block content %}
+<!-- Settings Header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2 mb-0">
+        <i class="fas fa-cog me-2"></i>Settings
+    </h1>
+    <button class="btn btn-primary" onclick="saveAllSettings()">
+        <i class="fas fa-save me-2"></i>Save All Changes
+    </button>
+</div>
+
+<!-- Settings Navigation -->
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="list-group" id="settingsTabs" role="tablist">
+            <a class="list-group-item list-group-item-action active" id="general-tab" data-bs-toggle="list" href="#general" role="tab">
+                <i class="fas fa-cog me-2"></i>General
+            </a>
+            <a class="list-group-item list-group-item-action" id="notifications-tab" data-bs-toggle="list" href="#notifications" role="tab">
+                <i class="fas fa-bell me-2"></i>Notifications
+            </a>
+            <a class="list-group-item list-group-item-action" id="automation-tab" data-bs-toggle="list" href="#automation" role="tab">
+                <i class="fas fa-robot me-2"></i>Automation
+            </a>
+            <a class="list-group-item list-group-item-action" id="integrations-tab" data-bs-toggle="list" href="#integrations" role="tab">
+                <i class="fas fa-plug me-2"></i>Integrations
+            </a>
+            <a class="list-group-item list-group-item-action" id="security-tab" data-bs-toggle="list" href="#security" role="tab">
+                <i class="fas fa-shield-alt me-2"></i>Security
+            </a>
+        </div>
+    </div>
+    
+    <div class="col-md-9">
+        <div class="tab-content">
+            <!-- General Settings -->
+            <div class="tab-pane fade show active" id="general" role="tabpanel">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">General Settings</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Company Name</label>
+                                <input type="text" class="form-control" value="Ratebook Automation Inc.">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Default Currency</label>
+                                <select class="form-select">
+                                    <option value="USD" selected>USD ($)</option>
+                                    <option value="EUR">EUR (€)</option>
+                                    <option value="GBP">GBP (£)</option>
+                                    <option value="JPY">JPY (¥)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Time Zone</label>
+                                <select class="form-select">
+                                    <option value="UTC">UTC</option>
+                                    <option value="EST" selected>Eastern Time (EST)</option>
+                                    <option value="PST">Pacific Time (PST)</option>
+                                    <option value="GMT">Greenwich Mean Time (GMT)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Date Format</label>
+                                <select class="form-select">
+                                    <option value="MM/DD/YYYY" selected>MM/DD/YYYY</option>
+                                    <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                                    <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Language</label>
+                            <select class="form-select">
+                                <option value="en" selected>English</option>
+                                <option value="es">Spanish</option>
+                                <option value="fr">French</option>
+                                <option value="de">German</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications Settings -->
+            <div class="tab-pane fade" id="notifications" role="tabpanel">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Notification Preferences</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <h6>Email Notifications</h6>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="emailPriceChanges" checked>
+                                <label class="form-check-label" for="emailPriceChanges">
+                                    Price change alerts
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="emailAutomation" checked>
+                                <label class="form-check-label" for="emailAutomation">
+                                    Automation rule executions
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="emailReports">
+                                <label class="form-check-label" for="emailReports">
+                                    Weekly performance reports
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <h6>Push Notifications</h6>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="pushCritical" checked>
+                                <label class="form-check-label" for="pushCritical">
+                                    Critical alerts
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="pushUpdates">
+                                <label class="form-check-label" for="pushUpdates">
+                                    System updates
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Notification Frequency</label>
+                            <select class="form-select">
+                                <option value="immediate" selected>Immediate</option>
+                                <option value="hourly">Hourly</option>
+                                <option value="daily">Daily</option>
+                                <option value="weekly">Weekly</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Automation Settings -->
+            <div class="tab-pane fade" id="automation" role="tabpanel">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Automation Configuration</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Maximum Price Change (%)</label>
+                                <input type="number" class="form-control" value="25" min="1" max="100">
+                                <small class="text-muted">Maximum allowed price change in a single automation cycle</small>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Automation Check Interval</label>
+                                <select class="form-select">
+                                    <option value="5">5 minutes</option>
+                                    <option value="15" selected>15 minutes</option>
+                                    <option value="30">30 minutes</option>
+                                    <option value="60">1 hour</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="autoApprove" checked>
+                                <label class="form-check-label" for="autoApprove">
+                                    Auto-approve price changes under 5%
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="competitorTracking" checked>
+                                <label class="form-check-label" for="competitorTracking">
+                                    Enable competitor price tracking
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="marketAnalysis">
+                                <label class="form-check-label" for="marketAnalysis">
+                                    Enable market trend analysis
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Integrations Settings -->
+            <div class="tab-pane fade" id="integrations" role="tabpanel">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Third-Party Integrations</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-4">
+                            <h6>Payment Gateways</h6>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="card border">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <h6 class="mb-1">Stripe</h6>
+                                                    <small class="text-muted">Credit card processing</small>
+                                                </div>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="stripeIntegration" checked>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="card border">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <h6 class="mb-1">PayPal</h6>
+                                                    <small class="text-muted">Digital payments</small>
+                                                </div>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="paypalIntegration">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <h6>Analytics & Monitoring</h6>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="card border">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <h6 class="mb-1">Google Analytics</h6>
+                                                    <small class="text-muted">Website analytics</small>
+                                                </div>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="gaIntegration" checked>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="card border">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <h6 class="mb-1">Slack</h6>
+                                                    <small class="text-muted">Team notifications</small>
+                                                </div>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="slackIntegration">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Settings -->
+            <div class="tab-pane fade" id="security" role="tabpanel">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Security & Privacy</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <h6>Two-Factor Authentication</h6>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="twoFactorAuth">
+                                <label class="form-check-label" for="twoFactorAuth">
+                                    Enable two-factor authentication
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <h6>Session Management</h6>
+                            <label class="form-label">Session Timeout</label>
+                            <select class="form-select">
+                                <option value="15">15 minutes</option>
+                                <option value="30" selected>30 minutes</option>
+                                <option value="60">1 hour</option>
+                                <option value="240">4 hours</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <h6>Data Privacy</h6>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="dataAnalytics" checked>
+                                <label class="form-check-label" for="dataAnalytics">
+                                    Allow anonymous usage analytics
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="dataSharing">
+                                <label class="form-check-label" for="dataSharing">
+                                    Share data with third-party services
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <button class="btn btn-outline-warning" onclick="exportData()">
+                                <i class="fas fa-download me-2"></i>Export My Data
+                            </button>
+                            <button class="btn btn-outline-danger ms-2" onclick="deleteAccount()">
+                                <i class="fas fa-trash me-2"></i>Delete Account
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function saveAllSettings() {
+    // Collect all form data and save
+    alert('All settings saved successfully!');
+}
+
+function exportData() {
+    if (confirm('This will export all your data. Continue?')) {
+        alert('Data export started. You will receive an email when ready.');
+    }
+}
+
+function deleteAccount() {
+    if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+        if (confirm('This will permanently delete all your data. Type "DELETE" to confirm:')) {
+            alert('Account deletion request submitted. You will receive a confirmation email.');
+        }
+    }
+}
+
+// Tab switching with URL hash
+document.addEventListener('DOMContentLoaded', function() {
+    const hash = window.location.hash;
+    if (hash) {
+        const tab = document.querySelector(`a[href="${hash}"]`);
+        if (tab) {
+            tab.click();
+        }
+    }
+    
+    // Update URL hash when tabs change
+    document.querySelectorAll('#settingsTabs a').forEach(tab => {
+        tab.addEventListener('click', function() {
+            window.location.hash = this.getAttribute('href');
+        });
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,339 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Ratebook Automation{% endblock %}
+
+{% block content %}
+<!-- Main Form Section -->
+<div class="card border-0 shadow-sm mb-5 upload-form-card">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">
+            <i class="fas fa-upload me-2"></i>Upload Ratebook Data
+        </h4>
+    </div>
+    <div class="card-body">
+        <form id="uploadForm" enctype="multipart/form-data">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="environment" class="form-label fw-bold">
+                        <i class="fas fa-server me-2"></i>Environment
+                    </label>
+                    <select class="form-select" id="environment" name="environment" required>
+                        <option value="">Select Environment</option>
+                        <option value="INT">INT</option>
+                        <option value="QA">QA</option>
+                        <option value="INT2">INT2</option>
+                        <option value="QA2">QA2</option>
+                    </select>
+                    <div class="form-text">Choose the target environment for your ratebook data</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="excelFile" class="form-label fw-bold">
+                        <i class="fas fa-file-excel me-2"></i>Excel File
+                    </label>
+                    <input type="file" class="form-control" id="excelFile" name="excelFile" 
+                           accept=".xlsx,.xls" required>
+                    <div class="form-text">Upload Excel file (.xlsx or .xls) containing ratebook data</div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-upload me-2"></i>Upload & Process
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary btn-lg ms-2" onclick="clearForm()">
+                        <i class="fas fa-eraser me-2"></i>Clear
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<div class="hero-section text-center py-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h1 class="display-4 fw-bold text-primary mb-4">
+                <i class="fas fa-chart-line me-3"></i>Ratebook Automation
+            </h1>
+            <p class="lead mb-4">
+                Streamline your ratebook management with intelligent automation and real-time analytics.
+                Manage rates, analyze trends, and optimize your business performance.
+            </p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-tachometer-alt me-2"></i>Get Started
+                </a>
+                <a href="{{ url_for('deployments') }}" class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-rocket me-2"></i>View Deployments
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="row mb-5">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center p-4">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-chart-bar fa-3x text-primary"></i>
+                </div>
+                <h5 class="card-title">Deployment Tracking</h5>
+                <p class="card-text">
+                    Track all ratebook deployments across environments with detailed logs and status monitoring.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center p-4">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-robot fa-3x text-primary"></i>
+                </div>
+                <h5 class="card-title">Environment Management</h5>
+                <p class="card-text">
+                    Manage multiple deployment environments (INT, QA, INT2, QA2) with proper validation and rollback capabilities.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center p-4">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-shield-alt fa-3x text-primary"></i>
+                </div>
+                <h5 class="card-title">Secure & Reliable</h5>
+                <p class="card-text">
+                    Enterprise-grade security with 99.9% uptime guarantee for your critical business operations.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Stats Section -->
+<div class="row text-center mb-5">
+    <div class="col-md-3 mb-4">
+        <div class="stat-item">
+            <h3 class="text-primary fw-bold">500+</h3>
+            <p class="text-muted">Active Users</p>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="stat-item">
+            <h3 class="text-primary fw-bold">99.9%</h3>
+            <p class="text-muted">Uptime</p>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="stat-item">
+            <h3 class="text-primary fw-bold">24/7</h3>
+            <p class="text-muted">Support</p>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="stat-item">
+            <h3 class="text-primary fw-bold">50M+</h3>
+            <p class="text-muted">Transactions</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// File validation and form handling
+document.addEventListener('DOMContentLoaded', function() {
+    const uploadForm = document.getElementById('uploadForm');
+    const environmentSelect = document.getElementById('environment');
+    const excelFileInput = document.getElementById('excelFile');
+    
+    // File validation
+    excelFileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            // Check file type
+            const allowedTypes = [
+                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', // .xlsx
+                'application/vnd.ms-excel' // .xls
+            ];
+            
+            if (!allowedTypes.includes(file.type)) {
+                alert('Please select a valid Excel file (.xlsx or .xls)');
+                this.value = '';
+                return;
+            }
+            
+            // Check file size (max 10MB)
+            const maxSize = 10 * 1024 * 1024; // 10MB
+            if (file.size > maxSize) {
+                alert('File size must be less than 10MB');
+                this.value = '';
+                return;
+            }
+            
+            // Show success message
+            showFileInfo(file);
+        }
+    });
+    
+    // Form submission
+    uploadForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Validate form
+        if (!validateForm()) {
+            return;
+        }
+        
+        // Show loading state
+        const submitBtn = uploadForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+        submitBtn.disabled = true;
+        
+        // Submit form to backend API
+        const formData = new FormData(uploadForm);
+        
+        fetch('/api/upload', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                showSuccessMessage(data.message);
+                clearForm();
+            } else {
+                showErrorMessage(data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Upload error:', error);
+            showErrorMessage('Upload failed. Please try again.');
+        })
+        .finally(() => {
+            // Reset button
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        });
+    });
+});
+
+// Form validation
+function validateForm() {
+    const environment = document.getElementById('environment').value;
+    const excelFile = document.getElementById('excelFile').files[0];
+    
+    if (!environment) {
+        alert('Please select an environment');
+        return false;
+    }
+    
+    if (!excelFile) {
+        alert('Please select an Excel file');
+        return false;
+    }
+    
+    return true;
+}
+
+// Show file information
+function showFileInfo(file) {
+    const fileSize = (file.size / 1024 / 1024).toFixed(2);
+    const message = `File selected: ${file.name} (${fileSize} MB)`;
+    
+    // Create or update file info display
+    let fileInfo = document.getElementById('fileInfo');
+    if (!fileInfo) {
+        fileInfo = document.createElement('div');
+        fileInfo.id = 'fileInfo';
+        fileInfo.className = 'alert alert-success mt-2';
+        document.getElementById('excelFile').parentNode.appendChild(fileInfo);
+    }
+    
+    fileInfo.innerHTML = `
+        <i class="fas fa-check-circle me-2"></i>
+        ${message}
+    `;
+}
+
+// Show success message
+function showSuccessMessage(message = 'Your ratebook data has been uploaded and is being processed.') {
+    const messageHtml = `
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>
+            <strong>Success!</strong> ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    `;
+    
+    // Insert message after the form
+    const form = document.getElementById('uploadForm');
+    form.insertAdjacentHTML('afterend', messageHtml);
+    
+    // Auto-remove message after 5 seconds
+    setTimeout(() => {
+        const alert = document.querySelector('.alert-success');
+        if (alert) {
+            alert.remove();
+        }
+    }, 5000);
+}
+
+// Show error message
+function showErrorMessage(message) {
+    const messageHtml = `
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <strong>Error!</strong> ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    `;
+    
+    // Insert message after the form
+    const form = document.getElementById('uploadForm');
+    form.insertAdjacentHTML('afterend', messageHtml);
+    
+    // Auto-remove message after 8 seconds
+    setTimeout(() => {
+        const alert = document.querySelector('.alert-danger');
+        if (alert) {
+            alert.remove();
+        }
+    }, 8000);
+}
+
+// Clear form
+function clearForm() {
+    document.getElementById('uploadForm').reset();
+    document.getElementById('environment').value = '';
+    document.getElementById('excelFile').value = '';
+    
+    // Remove file info display
+    const fileInfo = document.getElementById('fileInfo');
+    if (fileInfo) {
+        fileInfo.remove();
+    }
+    
+    // Remove any success or error messages
+    const alerts = document.querySelectorAll('.alert-success, .alert-danger');
+    alerts.forEach(alert => alert.remove());
+}
+
+// Environment change handler
+document.getElementById('environment').addEventListener('change', function() {
+    const selectedEnv = this.value;
+    if (selectedEnv) {
+        console.log(`Environment selected: ${selectedEnv}`);
+        // You can add environment-specific logic here
+    }
+});
+</script>
+{% endblock %}
