@@ -1,13 +1,13 @@
 # Ratebook Automation UI
 
-A modern, responsive web-based UI for managing automated pricing strategies and rate management. Built with Flask and Bootstrap 5.
+A modern, responsive web-based UI for automating ratebook deployments across multiple environments. Built with Flask and Bootstrap 5.
 
 ## Features
 
-- 🏠 **Home Page**: Landing page with feature highlights and pricing plans
-- 📊 **Dashboard**: Real-time analytics, charts, and rate management
-- 🤖 **Automation**: Rule-based automation for dynamic pricing
-- ⚙️ **Settings**: Comprehensive configuration and integration options
+- 🏠 **Home Page**: Upload form for ratebook files with environment selection
+- 📊 **Dashboard**: Deployment metrics and tracking
+- 🚀 **Deployments**: Comprehensive deployment management and monitoring
+- ⚙️ **Settings**: Configuration and integration options
 - 📱 **Responsive Design**: Mobile-first approach with modern UI/UX
 - 🎨 **Modern Styling**: Clean, professional design with smooth animations
 
@@ -38,7 +38,7 @@ A modern, responsive web-based UI for managing automated pricing strategies and 
    ```
 
 4. **Open your browser**
-   Navigate to `http://localhost:5000`
+   Navigate to `http://localhost:5001`
 
 ## Project Structure
 
@@ -49,9 +49,9 @@ ratebook_automation/
 ├── README.md             # Project documentation
 ├── templates/            # HTML templates
 │   ├── base.html        # Base template with navigation
-│   ├── index.html       # Home page
-│   ├── dashboard.html   # Dashboard with charts
-│   ├── automation.html  # Automation rules management
+│   ├── index.html       # Home page with upload form
+│   ├── dashboard.html   # Dashboard with deployment metrics
+│   ├── deployments.html # Deployment management
 │   └── settings.html    # Settings and configuration
 └── static/              # Static assets
     ├── css/
@@ -63,27 +63,24 @@ ratebook_automation/
 ## Pages Overview
 
 ### 🏠 Home Page (`/`)
-- Hero section with call-to-action
-- Feature highlights with icons
-- Pricing plans preview
-- Statistics and social proof
+- Upload form for ratebook Excel files
+- Environment selection (INT, QA, INT2, QA2)
+- Feature highlights focused on deployment automation
 
 ### 📊 Dashboard (`/dashboard`)
-- Key performance metrics
-- Interactive charts (revenue trends, rate distribution)
-- Rate management table
-- Add/edit rate functionality
+- Deployment metrics and statistics
+- Environment status monitoring
+- Recent deployments tracking
 
-### 🤖 Automation (`/automation`)
-- Automation rules overview
-- Rule creation and management
-- Execution history and status
-- Performance metrics
+### 🚀 Deployments (`/deployments`)
+- Comprehensive deployment management
+- Environment health monitoring
+- Deployment history and rollback capabilities
 
 ### ⚙️ Settings (`/settings`)
 - General application settings
 - Notification preferences
-- Automation configuration
+- Environment configuration
 - Third-party integrations
 - Security and privacy settings
 
@@ -91,10 +88,11 @@ ratebook_automation/
 
 - `GET /` - Home page
 - `GET /dashboard` - Dashboard page
-- `GET /automation` - Automation page
+- `GET /deployments` - Deployments page
 - `GET /settings` - Settings page
 - `GET /api/rates` - Get all rates
 - `POST /api/rates` - Update rates
+- `POST /api/upload` - Upload ratebook files
 
 ## Customization
 
@@ -151,7 +149,7 @@ The main JavaScript file (`static/js/main.js`) provides:
 
 2. Use a production WSGI server:
    ```bash
-   gunicorn -w 4 -b 0.0.0.0:5000 app:app
+   gunicorn -w 4 -b 0.0.0.0:5001 app:app
    ```
 
 ### Docker (Optional)
@@ -161,8 +159,8 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 COPY . .
-EXPOSE 5000
-CMD ["gunicorn", "-w", "4", "-b", "0.0.0.0:5000", "app:app"]
+EXPOSE 5001
+CMD ["gunicorn", "-w", "4", "-b", "0.0.0.0:5001", "app:app"]
 ```
 
 ## Contributing
@@ -183,4 +181,4 @@ For support and questions, please open an issue in the repository.
 
 ---
 
-**Built with ❤️ for automated rate management**
+**Built with ❤️ for automated ratebook deployment**
